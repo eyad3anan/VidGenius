@@ -5,7 +5,8 @@ AI-powered YouTube video summarizer with RAG (Retrieval-Augmented Generation) ca
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.12+
+- Python 3.11+
+- [uv](https://docs.astral.sh/uv/)
 - Google Gemini API Key
 
 ### Installation
@@ -18,7 +19,7 @@ cd Youtube-Video-Summarizer
 
 2. **Install dependencies**
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
 3. **Set up environment variables**
@@ -29,7 +30,7 @@ cp .env.example .env
 
 4. **Run the application**
 ```bash
-streamlit run app.py
+uv run streamlit run app.py
 ```
 
 5. **Access the application**
@@ -64,38 +65,20 @@ LOG_LEVEL=INFO
 
 ```
 Youtube-Video-Summarizer/
-├── app.py                 # Main Streamlit application
-├── src/                   # Source code
-│   ├── __init__.py       # Makes 'src' a Python package (required!)
-│   └── core/             # Core functionality
-│       ├── __init__.py   # Makes 'core' a Python package (required!)
-│       └── rag_pipeline.py
-├── tests/                # Test files
-│   ├── unit/            # Unit tests
-│   └── integration/     # Integration tests
-├── requirements.txt      # Production dependencies
-├── requirements-dev.txt  # Development dependencies
-├── .env                  # Environment variables (DO NOT commit!)
-├── .env.example         # Environment variables template
-└── .gitignore           # Git ignore file
+├── app.py                          # Streamlit UI (entry point)
+├── src/
+│   └── youtube_video_summarizer/   # Installable package
+│       ├── __init__.py
+│       └── rag_pipeline.py         # VidGeniusAgent: transcript, notes, RAG chat
+├── pyproject.toml                  # Dependencies (managed with uv)
+├── uv.lock                         # Locked dependency versions
+├── .python-version
+├── .env.example                    # Template for .env
+└── .env                            # Your API key (DO NOT commit!)
 ```
 
-> **⚠️ Important:** The `__init__.py` files are **required** even though they're empty! They tell Python that the directories are packages, which allows the import statement `from src.core.rag_pipeline import VidGeniusAgent` to work. Without them, your app will crash with `ModuleNotFoundError`.
-
-
-## 🧪 Testing
-
-### Run Tests
-```bash
-# Install dev dependencies
-pip install -r requirements-dev.txt
-
-# Run all tests
-pytest tests/ -v
-
-# Run with coverage
-pytest tests/ --cov=src --cov-report=html
-```
+`uv sync` installs the package in editable mode, so `app.py` can do
+`from youtube_video_summarizer.rag_pipeline import VidGeniusAgent`.
 
 ## 🚀 Deployment
 
@@ -134,8 +117,7 @@ pytest tests/ --cov=src --cov-report=html
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Run tests
-5. Submit a pull request
+4. Submit a pull request
 
 ## 📄 License
 
@@ -150,7 +132,7 @@ This project is open source and available under the MIT License.
 - Check the API key is valid and has Gemini API enabled
 
 **Module Not Found**
-- Make sure all dependencies are installed: `pip install -r requirements.txt`
+- Run `uv sync`, then start the app with `uv run streamlit run app.py`
 
 **Port Already in Use**
 - Streamlit default port is 8501

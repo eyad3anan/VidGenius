@@ -1,0 +1,22 @@
+[project]
+name = "youtube-video-summarizer"
+version = "0.1.0"
+description = "VidGenius: turn YouTube videos into notes and chat with them using Gemini + RAG"
+readme = "README.md"
+authors = [
+    { name = "eyad3anan", email = "eyad.ananabed@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-chroma>=1.1.0",
+    "langchain-core",
+    "langchain-google-genai>=4.3.5",
+    "langchain-text-splitters>=1.1.2",
+    "streamlit>=1.62.0",
+    "python-dotenv",
+    "youtube-transcript-api>=1.2.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
